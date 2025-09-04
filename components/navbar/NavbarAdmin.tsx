@@ -1,0 +1,66 @@
+'use client';
+
+import { usePathname } from 'next/navigation';
+/* eslint-disable */
+import AdminNavbarLinks from './NavbarLinksAdmin';
+import NavLink from '@/components/link/NavLink';
+
+export default function AdminNavbar(props: {
+  brandText: string;
+  [x: string]: any;
+}) {
+  const { brandText } = props;
+
+  const pathname = usePathname();
+  const companyId = pathname.split('/')[2];
+
+  return (
+    <nav
+      className={`fixed right-3 top-3 z-[0] flex w-[calc(100vw_-_6%)] flex-row items-center justify-between rounded-lg bg-white/30 py-2 backdrop-blur-xl transition-all dark:bg-transparent md:right-[30px] md:top-4 md:p-2 md:w-[calc(100vw_-_365px)]`}
+    >
+      <div className="ml-[6px]">
+        <div className="h-6 md:mb-2 md:w-[224px] md:pt-1">
+          <a
+            className="hidden text-xs font-normal text-zinc-950 hover:underline dark:text-white dark:hover:text-white md:inline"
+            href=""
+          >
+            Pages
+            <span className="mx-1 text-xs text-zinc-950 hover:text-zinc-950 dark:text-white">
+              {' '}
+              /{' '}
+            </span>
+          </a>
+
+          <NavLink
+            className="flex flex-row gap-0 items-center md:hidden text-xs font-normal capitalize text-zinc-950 hover:underline dark:text-white dark:hover:text-white"
+            href={`/dashboard/${companyId}/main`}
+          >
+            <img
+              src="/logo_svg/Raptor_Logo.svg"
+              alt="Logo"
+              width={20}
+              height={20}
+              className="mb-2"
+            />
+            Finger Admin Dashboard
+          </NavLink>
+
+          <NavLink
+            className="hidden md:inline text-xs font-normal capitalize text-zinc-950 hover:underline dark:text-white dark:hover:text-white"
+            href=""
+          >
+            {brandText}
+          </NavLink>
+        </div>
+        <div className="text-md text shrink capitalize text-zinc-950 dark:text-white md:text-2xl lg:text-3xl">
+          <div className="font-bold capitalize hover:text-zinc-950 dark:hover:text-white">
+            {brandText}
+          </div>
+        </div>
+      </div>
+      <div className="w-[154px] min-w-max md:ml-auto md:w-[unset]">
+        <AdminNavbarLinks />
+      </div>
+    </nav>
+  );
+}
