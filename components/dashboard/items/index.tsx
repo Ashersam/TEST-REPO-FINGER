@@ -38,6 +38,7 @@ import getSymbolFromCurrency from 'currency-symbol-map';
 import currencyCodes from 'currency-codes'; 
 import Dinero from 'dinero.js';
 import { createClient } from '@/utils/supabase/client';
+import { getAllTablesQueriesSWR } from '@/supabase/queries/getTablesQueriesSWR';
 
 interface Props {
   user: User | null | undefined;
@@ -60,6 +61,10 @@ export default function ItemsMain(props: Props) {
   } = getItemsQueriesSWR_length(companySchemaData?.company_schema);
   // alert(itemsLengthError && itemsLengthError);
 
+  const { tablesData, loading, error } = getAllTablesQueriesSWR("public");
+  if (!loading && !error) {
+    console.log("Tables:", tablesData);
+  }
   const defaultCurrency = companySchemaData?.currency || 'MYR';
   const currencyInfo = currencyCodes.code(defaultCurrency);
 

@@ -42,7 +42,7 @@ function OverallDailySalesChart() {
   };
 
   const [dateRange, setDateRange] = useState({
-    from: new Date(Date.now() - 7 * 24 * 60 * 60 * 1000),
+    from: new Date(Date.now() - 30 * 24 * 60 * 60 * 1000),
     to: new Date()
   });
 
@@ -103,7 +103,7 @@ function OverallDailySalesChart() {
         </div> */}
         <div>
           <p className="text-sm font-medium leading-5 text-zinc-950 dark:text-white">
-            Last 7 days' sales -{' '}
+            Last 30 days' sales -{' '}
             {dateRange.from.toLocaleString('default', {
               day: 'numeric',
               month: 'short',

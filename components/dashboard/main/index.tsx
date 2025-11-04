@@ -8,12 +8,14 @@ import { getItemsQueriesSWR } from '@/supabase/queries/itemsQueriesSWR';
 import { getTransactionsQueriesSWR } from '@/supabase/queries/transactionsQueriesSWR';
 import { User } from '@supabase/supabase-js';
 import getSymbolFromCurrency from 'currency-symbol-map';
-import currencyCodes from 'currency-codes'; 
+import currencyCodes from 'currency-codes';
 import Dinero from 'dinero.js';
 import { usePathname } from 'next/navigation';
 import { useState } from 'react';
 import OverallDailySalesChart from './cards/MainDailySalesChart';
+import TransactionSummaryTiles from "./cards/TransactionSummaryTiles"
 import { LoaderCircle } from 'lucide-react';
+import moment from 'moment';
 interface Props {
   user: User | null | undefined;
   userDetails: { [x: string]: any } | null | any;
@@ -32,9 +34,13 @@ export default function Settings(props: Props) {
     companySchemaData?.company_schema
   );
 
+  const now = new Date();
+  const startOfToday = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const endOfToday = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
+
   const [dateRange, setDateRange] = useState({
-    from: new Date(Date.now() - 7 * 24 * 60 * 60 * 1000),
-    to: new Date()
+    from: startOfToday.toISOString(),
+    to: endOfToday.toISOString()
   });
 
   const {
@@ -49,10 +55,10 @@ export default function Settings(props: Props) {
   );
 
   const totalAmount =
-    transactionsData?.reduce((acc, curr) => 
+    transactionsData?.reduce((acc, curr) =>
       curr.status.toLowerCase() === 'paid'
-        ? acc + curr.grand_total_amount 
-        : acc, 
+        ? acc + curr.grand_total_amount
+        : acc,
       0
     ) || 0;
 
@@ -70,7 +76,7 @@ export default function Settings(props: Props) {
       if (curr.status.toLowerCase() !== 'paid') {
         return acc;
       }
-      
+
       const itemSalesMap = curr.transaction_items.reduce((map, item) => {
         map[item.items.title_name] =
           (map[item.items.title_name] || 0) + item.quantity;
@@ -100,7 +106,7 @@ export default function Settings(props: Props) {
     >
       <div className="h-full w-full">
         <div className="flex flex-col gap-2">
-          <div>Pass 7 days' sales</div>
+          <div>Today's Sales</div>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
             <div className="p-4 rounded-lg border-2 border-primary/50">
               <h3 className="font-bold">Sales units</h3>
@@ -184,6 +190,9 @@ export default function Settings(props: Props) {
         <div className="my-5 h-full w-full rounded-lg ">
           <OverallDailySalesChart />
           <OverallMonthlySalesChart />
+          <TransactionSummaryTiles
+            currency={defaultCurrency}
+          />
         </div>
         {/* <div className="my-5 flex gap-5 flex-col xl:flex-row w-full">
           <MainDashboardTable tableData={itemsData} />

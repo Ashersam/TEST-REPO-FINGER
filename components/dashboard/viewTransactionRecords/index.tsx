@@ -61,7 +61,7 @@ interface Props {
   userDetails: { [x: string]: any } | null | any;
 }
 
-export default function ViewTransactionRecordsMain(props: Props) {
+export default function  (props: Props) {
   const pathname = usePathname();
   const companyID = pathname?.split('/')[2];
   const [isVisible, setIsVisible] = useState(false);

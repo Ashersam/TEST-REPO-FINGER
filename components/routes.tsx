@@ -274,6 +274,21 @@ export const routes: IRoute[] = [
     ]
   },
   {
+    name: 'Report',
+    path: `/dashboard/${companyID}/reports`,
+    collapse: true,
+    requiredCompanyId: true,
+    children: [
+      {
+        name: 'Daily Sales',
+        path: `/dashboard/${companyID}/dailySalesReport`,
+        icon: (
+          <FileChartColumn className="-mt-[7px] h-4 w-4 stroke-2 text-inherit" />
+        )
+      }
+    ]
+  },
+  {
     label: 'For POS App',
     divider: true,
     path: '/',
